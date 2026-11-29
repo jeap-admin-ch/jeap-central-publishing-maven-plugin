@@ -7,6 +7,12 @@ the major and minor version of the upstream release it is based on, plus a fork 
 version; releases before 0.11.0.1 are not documented here. Up to 0.11.0.2 the fork revision was a fourth
 version part, which not every tool consuming the version could parse.
 
+## [0.24.0] - 2026-11-29
+
+### Dependencies
+- **ch.admin.bit.jeap:jeap-license-template**: 1.6.0 → 1.7.0 (minor)
+- **org.mockito:mockito-core**: 5.24.0 → 5.25.0 (minor)
+
 ## [0.23.0] - 2026-11-26
 
 ### Dependencies
