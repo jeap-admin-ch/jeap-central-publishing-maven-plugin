@@ -3,9 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). The version of this fork is
-the major and minor version of the upstream release it is based on, plus a fork revision as the patch
-version; releases before 0.11.0.1 are not documented here. Up to 0.11.0.2 the fork revision was a fourth
-version part, which not every tool consuming the version could parse.
+its own semantic version. Up to 0.11.3 it was the major and minor version of the upstream release the fork is
+based on, plus a fork revision; since then it no longer follows upstream's. Releases before 0.11.0.1 are not
+documented here. Up to 0.11.0.2 the fork revision was a fourth version part, which not every tool consuming the
+version could parse.
+
+## [0.25.0] - 2026-12-02
+
+### Added
+- Releases are published to Maven Central again, with the `maven-central-publish` profile of the other jEAP
+  open-source repositories; the last release there was 0.7.0.1. Upstream's unused `publish` profile is gone.
+- `publiccode.yml`.
 
 ## [0.24.0] - 2026-11-29
 

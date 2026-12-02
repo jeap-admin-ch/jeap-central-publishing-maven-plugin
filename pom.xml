@@ -11,7 +11,7 @@
 
   <groupId>ch.admin.bit.jeap</groupId>
   <artifactId>jeap-central-publishing-maven-plugin</artifactId>
-  <version>0.24.0</version>
+  <version>0.25.0</version>
   <packaging>maven-plugin</packaging>
 
   <name>jEAP Central Publishing Maven Plugin</name>
@@ -66,6 +66,12 @@
     <sisu-maven-plugin.version>1.1.2</sisu-maven-plugin.version>
     <org.codehaus.mojo-license-maven-plugin.version>2.10.0</org.codehaus.mojo-license-maven-plugin.version>
     <jeap-license-template.version>1.7.0</jeap-license-template.version>
+    <!-- Publishing to Maven Central, as in jeap-internal-spring-boot-parent. The plugin version is the release of this
+         plugin that publishes the next one; see the maven-central-publish profile. -->
+    <jeap-central-publishing-maven-plugin.version>0.24.0</jeap-central-publishing-maven-plugin.version>
+    <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
+    <maven-central-autopublish>true</maven-central-autopublish>
+    <maven-central-wait-until>validated</maven-central-wait-until>
   </properties>
 
   <dependencies>
@@ -502,20 +508,19 @@
       </build>
     </profile>
 
+    <!-- Patched compared to upstream repo: upstream's 'publish' profile, which published with the version being built
+         under the server id 'publisher', is replaced by the 'maven-central-publish' profile of
+         jeap-internal-spring-boot-parent, which every other jEAP open-source repository publishes with. The jEAP build
+         pipeline activates it on master; it signs the artifacts, publishes them to Maven Central and only then deploys
+         them to the jEAP repository. Unlike the other repositories, this one cannot inherit the profile, as its parent
+         is upstream's, and has to add the sources and javadoc jars that Maven Central requires. -->
     <profile>
-      <id>publish</id>
+      <id>maven-central-publish</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+      </activation>
       <build>
         <plugins>
-          <!-- included to disable inherited nexus-staging-maven-plugin execution -->
-          <plugin>
-            <groupId>org.sonatype.plugins</groupId>
-            <artifactId>nexus-staging-maven-plugin</artifactId>
-            <version>1.7.0</version>
-            <extensions>true</extensions>
-            <configuration>
-              <skipNexusStagingDeployMojo>true</skipNexusStagingDeployMojo>
-            </configuration>
-          </plugin>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-javadoc-plugin</artifactId>
@@ -543,27 +548,76 @@
             </executions>
           </plugin>
           <plugin>
-            <!-- use our own just built version -->
-            <groupId>${project.groupId}</groupId>
-            <artifactId>${project.artifactId}</artifactId>
-            <version>${project.version}</version>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>${maven-gpg-plugin.version}</version>
+            <configuration>
+              <gpgArguments>
+                <!-- Note: These arguments are required for gpg 2.1+ -->
+                <arg>--pinentry-mode</arg>
+                <arg>loopback</arg>
+              </gpgArguments>
+              <bestPractices>true</bestPractices>
+            </configuration>
             <executions>
               <execution>
-                <id>deploy-artifacts</id>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <!-- Publishes with the last release of this plugin from the jEAP repository, not with the version being
+               built: with extensions enabled, Maven resolves the plugin before the build starts, when the version
+               being built does not exist yet. -->
+          <plugin>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-central-publishing-maven-plugin</artifactId>
+            <version>${jeap-central-publishing-maven-plugin.version}</version>
+            <extensions>true</extensions>
+            <executions>
+              <execution>
+                <id>central-publish</id>
                 <phase>deploy</phase>
                 <goals>
                   <goal>publish</goal>
                 </goals>
               </execution>
             </executions>
-            <extensions>true</extensions>
             <configuration>
-              <publishingServerId>publisher</publishingServerId>
-              <centralBaseUrl>https://central.sonatype.com</centralBaseUrl>
-              <deploymentName>Central Publishing Maven Plugin - ${project.version}</deploymentName>
-              <checksums>required</checksums>
+              <publishingServerId>maven-central</publishingServerId>
+              <autoPublish>${maven-central-autopublish}</autoPublish>
               <skipPublishing>false</skipPublishing>
+              <waitPollingInterval>15</waitPollingInterval>
+              <ignorePublishedComponents>true</ignorePublishedComponents>
+              <deploymentName>${project.artifactId}-${project.version}</deploymentName>
+              <waitUntil>${maven-central-wait-until}</waitUntil>
             </configuration>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-deploy-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>after-publish-validation-deploy</id>
+                <phase>deploy</phase>
+                <goals>
+                  <goal>deploy</goal>
+                </goals>
+                <configuration>
+                  <deployAtEnd>true</deployAtEnd>
+                </configuration>
+              </execution>
+              <!-- The built-in execution must be disabled as it would run before the
+              central-publishing-maven-plugin. We want to validate central deployments before deploying
+               to the jEAP repository. -->
+              <execution>
+                <id>default-deploy</id>
+                <phase>none</phase>
+              </execution>
+            </executions>
           </plugin>
         </plugins>
       </build>

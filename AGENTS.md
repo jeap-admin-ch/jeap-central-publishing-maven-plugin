@@ -68,6 +68,24 @@ hook in the upstream code.
   cover is covered by `PublishMojoIntegrationTest`, which runs the `publish` goal against a local
   stand-in for the Central Publisher Portal (`StubPortal`) and needs neither Docker nor the network.
 
+## Publishing
+
+- Every master build is a release: the `Jenkinsfile` runs it with `-P maven-central-publish` and
+  `buildNumberGenerator: NONE`, so the version in `pom.xml` goes to Maven Central as it is, and then to
+  the jEAP repository. The profile is the one of `jeap-internal-spring-boot-parent`, copied into `pom.xml`
+  because this repository's parent is upstream's; it adds the sources and javadoc jars Central requires.
+  Keep it in step with the parent's profile.
+- The profile publishes with the **last release** of this plugin from the jEAP repository
+  (`jeap-central-publishing-maven-plugin.version`), never with the version being built: with
+  `<extensions>true</extensions>` Maven resolves the plugin before the build starts. A fix to publishing
+  therefore takes effect from the release after the one that contains it.
+- A version on Maven Central can never be deleted or replaced, so a version that reaches master has to be a
+  new one. The publishing credentials (`maven-central`, `gpg-secret-key`) live in Jenkins.
+- On master, `OpenSourcePreconditionEnforcer` keeps `publiccode.yml` and `THIRD-PARTY-LICENSES.md` up to
+  date: when one is outdated, the build commits the update and aborts, and the next build runs with it.
+- Run `./mvnw -P maven-central-publish -Dgpg.skip verify` to check the profile locally; it builds the
+  sources and javadoc jars and loads the publishing release as an extension, without uploading anything.
+
 ## Tests
 
 - Tests are JUnit 5. Mojos are tested with the JUnit 5 extension of the maven-plugin-testing-harness
@@ -124,11 +142,12 @@ update [docs/architecture.md](docs/architecture.md) to describe the current diff
 
 ## Versioning
 
-- Semantic-ish versioning tracking the upstream release the fork is based on: the fork's version is the
-  major and minor version of upstream plus a fork revision as the patch version, currently `0.11.3` - the
-  third revision on top of upstream `0.11.0` (see `<version>` in `pom.xml`); releases are listed in
-  [CHANGELOG.md](CHANGELOG.md), and there is no `publiccode.yml` in this repository. Do not go back to the
-  four-part versions of `0.11.0.1` and `0.11.0.2`: not every tool consuming the version can parse them.
+- The version no longer follows upstream's: it is the fork's own semantic version, raised by every change
+  that reaches master (Renovate bumps it with each dependency update); see `<version>` in `pom.xml`.
+  The upstream release the fork is based on is named in [docs/architecture.md](docs/architecture.md),
+  not in the version. Releases are listed in [CHANGELOG.md](CHANGELOG.md); `publiccode.yml` carries the
+  current version and release date. Do not go back to four-part versions such as `0.11.0.1` and
+  `0.11.0.2`: not every tool consuming the version can parse them.
 - On a feature branch keep the `-SNAPSHOT` suffix if used; otherwise follow the version already set in
   `pom.xml`.
 - Use the JIRA ID from the branch name as the commit-message prefix (e.g. `JEAP-1234 Add ...`); do not

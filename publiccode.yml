@@ -1,0 +1,43 @@
+publiccodeYmlVersion: 0.4.0
+name: jeap-central-publishing-maven-plugin
+applicationSuite: jEAP
+softwareVersion: 0.25.0
+releaseDate: 2026-12-02
+url: "https://github.com/jeap-admin-ch/jeap-central-publishing-maven-plugin.git"
+landingURL: "https://github.com/jeap-admin-ch/jeap"
+platforms:
+  - web
+categories:
+  - application-development
+developmentStatus: stable
+softwareType: library
+organisation:
+  uri: https://ld.admin.ch/office/V.1.7
+  name: Federal Office of Information Technology, Systems and Telecommunication
+description:
+  en:
+    localisedName: jeap-central-publishing-maven-plugin
+    shortDescription: Maven plugin publishing jEAP's open-source artifacts to Maven Central, forked from Sonatype's central-publishing-maven-plugin
+    longDescription: >
+      The jEAP Central Publishing Maven Plugin publishes the open-source Maven artifacts of jEAP to Maven Central via
+      the Central Publisher Portal. It is a fork of Sonatype's central-publishing-maven-plugin that keeps upstream's
+      goals and configuration, and adds what publishing from jEAP's build infrastructure needs: uploads respect the
+      JVM's HTTP proxy system properties, requests to the portal use configurable timeouts and are repeated on
+      transient failures, and a failed deployment caused by a repeated upload is reconciled against the components
+      published on Maven Central instead of failing the build.
+    features:
+      - Publishes Maven artifacts to Maven Central via the Central Publisher Portal
+      - Respects the JVM's HTTP proxy system properties
+      - Configurable timeouts and retries for requests to the Central Publisher Portal
+      - Reconciles a failed duplicate deployment against the components published on Maven Central
+legal:
+  license: Apache-2.0
+maintenance:
+  type: internal
+  contacts:
+    - name: Federal Office of Information Technology, Systems and Telecommunication FOITT
+      email: jeap-community@bit.admin.ch
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en

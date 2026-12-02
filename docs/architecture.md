@@ -5,9 +5,9 @@
 to publish jEAP's open-source Maven artifacts to Maven Central via the
 [Central Publisher Portal](https://central.sonatype.org/publish/publish-portal-maven/).
 
-It currently tracks upstream release **0.11.0**; the fork's own version keeps upstream's major and minor
-version and carries the fork revision in the patch version (`0.11.3`, the third revision on top of upstream
-`0.11.0`).
+It currently tracks upstream release **0.11.0**. The fork's own version is independent of upstream's: up to
+`0.11.3` it kept upstream's major and minor version, but Renovate's version bumps have since moved it on, so
+it no longer says which upstream release the fork is based on.
 
 ## Why a fork
 
@@ -114,6 +114,23 @@ with `No implementation for MojoUtils was bound`.
 The main classes are therefore compiled with `maven.compiler.release` 11, low enough for every Maven 3 in
 use, while `maven.compiler.testRelease` keeps the tests on the current JDK. `ComponentWiringTest` fails the
 build if a class file ever exceeds that level again.
+
+### Publishing to Maven Central
+
+Upstream's `publish` profile published the version being built with itself, under the server id
+`publisher`. The fork replaces it with the `maven-central-publish` profile of
+`jeap-internal-spring-boot-parent`, which every other jEAP open-source repository publishes with: it signs
+the artifacts with `maven-gpg-plugin`, publishes them with this plugin under the server id `maven-central`
+and only then deploys them to the jEAP repository, with `maven-deploy-plugin`'s default execution moved to
+the end. Because the fork's parent is upstream's `buildsupport`, the profile is copied rather than
+inherited, and it also attaches the sources and javadoc jars that Maven Central requires, as upstream's
+profile did. Upstream's `nexus-staging-maven-plugin` skip is gone; `buildsupport` no longer declares that
+plugin.
+
+The profile publishes with the last release of the plugin from the jEAP repository, held in the
+`jeap-central-publishing-maven-plugin.version` property, rather than with the version being built. With
+extensions enabled, Maven resolves the plugin before the build starts, when the version being built does
+not exist yet. The jEAP build pipeline activates the profile on master.
 
 ## Module layout
 
