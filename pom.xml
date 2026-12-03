@@ -36,8 +36,7 @@
   <scm>
     <url>https://github.com/jeap-admin-ch/jeap-central-publishing-maven-plugin</url>
     <connection>scm:git:git://github.com/jeap-admin-ch/jeap-central-publishing-maven-plugin.git</connection>
-    <developerConnection>scm:git:ssh://github.com:jeap-admin-ch/jeap-central-publishing-maven-plugin.git
-    </developerConnection>
+    <developerConnection>scm:git:ssh://github.com:jeap-admin-ch/jeap-central-publishing-maven-plugin.git</developerConnection>
   </scm>
   <developers>
     <developer>

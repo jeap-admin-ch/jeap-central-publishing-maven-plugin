@@ -8,7 +8,7 @@ based on, plus a fork revision; since then it no longer follows upstream's. Rele
 documented here. Up to 0.11.0.2 the fork revision was a fourth version part, which not every tool consuming the
 version could parse.
 
-## [0.25.0] - 2026-12-02
+## [0.25.0] - 2026-12-03
 
 ### Added
 - Releases are published to Maven Central again, with the `maven-central-publish` profile of the other jEAP
