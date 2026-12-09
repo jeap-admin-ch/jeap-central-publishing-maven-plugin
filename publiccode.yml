@@ -2,7 +2,7 @@ publiccodeYmlVersion: 0.4.0
 name: jeap-central-publishing-maven-plugin
 applicationSuite: jEAP
 softwareVersion: 0.29.0
-releaseDate: 2026-12-09
+releaseDate: 2026-12-10
 url: "https://github.com/jeap-admin-ch/jeap-central-publishing-maven-plugin.git"
 landingURL: "https://github.com/jeap-admin-ch/jeap"
 platforms:
