@@ -8,6 +8,15 @@ based on, plus a fork revision; since then it no longer follows upstream's. Rele
 documented here. Up to 0.11.0.2 the fork revision was a fourth version part, which not every tool consuming the
 version could parse.
 
+## [0.30.0] - 2026-12-13
+
+### Dependencies
+- **ch.admin.bit.jeap:jeap-license-template**: 1.12.0 → 1.13.0 (minor)
+- **ch.admin.bit.jeap:jeap-central-publishing-maven-plugin**: 0.28.0 → 0.29.0 (minor)
+- **org.apache.maven:maven-plugin-api**: 3.10.2 → 3.10.3 (patch)
+- **org.apache.maven:maven-compat**: 3.10.2 → 3.10.3 (patch)
+- **org.apache.httpcomponents.client5:httpclient5**: 5.6.5 → 5.6.6 (patch)
+
 ## [0.29.0] - 2026-12-09
 
 ### Dependencies
