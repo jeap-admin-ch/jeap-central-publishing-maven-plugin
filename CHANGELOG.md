@@ -8,6 +8,14 @@ based on, plus a fork revision; since then it no longer follows upstream's. Rele
 documented here. Up to 0.11.0.2 the fork revision was a fourth version part, which not every tool consuming the
 version could parse.
 
+## [0.31.0] - 2026-12-16
+
+### Dependencies
+- **ch.admin.bit.jeap:jeap-license-template**: 1.13.0 → 1.14.0 (minor)
+- **ch.admin.bit.jeap:jeap-central-publishing-maven-plugin**: 0.29.0 → 0.30.0 (minor)
+- **com.fasterxml.jackson.core:jackson-databind**: 2.23.0 → 2.23.1 (patch)
+- **org.apache.httpcomponents.client5:httpclient5**: 5.6.6 → 5.7 (minor)
+
 ## [0.30.0] - 2026-12-13
 
 ### Dependencies
