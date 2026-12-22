@@ -8,6 +8,12 @@ based on, plus a fork revision; since then it no longer follows upstream's. Rele
 documented here. Up to 0.11.0.2 the fork revision was a fourth version part, which not every tool consuming the
 version could parse.
 
+## [0.37.1] - 2026-12-22
+
+### Fixed
+- Use `com.google.code.findbugs:jsr305` 3.0.2 again. 3.0.2-oracle-00001 is not on Maven Central, so resolving the
+  plugin there failed. Renovate no longer proposes oracle builds of it.
+
 ## [0.37.0] - 2026-12-22
 
 ### Dependencies
