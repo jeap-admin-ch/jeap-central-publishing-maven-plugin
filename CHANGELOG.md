@@ -8,6 +8,12 @@ based on, plus a fork revision; since then it no longer follows upstream's. Rele
 documented here. Up to 0.11.0.2 the fork revision was a fourth version part, which not every tool consuming the
 version could parse.
 
+## [0.40.0] - 2026-12-30
+
+### Dependencies
+- **org.codehaus.mojo:license-maven-plugin**: 2.10.1 → 2.11.0 (minor)
+- **ch.admin.bit.jeap:jeap-central-publishing-maven-plugin**: 0.38.0 → 0.39.0 (minor)
+
 ## [0.39.0] - 2026-12-30
 
 ### Dependencies
