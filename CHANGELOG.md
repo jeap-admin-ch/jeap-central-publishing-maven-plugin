@@ -8,6 +8,12 @@ based on, plus a fork revision; since then it no longer follows upstream's. Rele
 documented here. Up to 0.11.0.2 the fork revision was a fourth version part, which not every tool consuming the
 version could parse.
 
+## [0.44.0] - 2026-12-31
+
+### Dependencies
+- **ch.admin.bit.jeap:jeap-license-template**: 1.25.0 → 1.26.1 (minor)
+- **ch.admin.bit.jeap:jeap-central-publishing-maven-plugin**: 0.42.0 → 0.43.0 (minor)
+
 ## [0.43.0] - 2026-12-30
 
 ### Dependencies
